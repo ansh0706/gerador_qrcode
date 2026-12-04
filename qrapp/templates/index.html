@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de QR Code</title>
+</head>
+<body>
+    <h1>Gerador de QR Code</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="texto" value="{{ texto }}" placeholder="Digite um link ou texto" required>
+        <button type="submit">Gerar</button>
+    </form>
+
+    {% if img_b64 %}
+        <h2>Resultado: {{ texto }}</h2>
+        <img src="data:image/png;base64,{{ img_b64 }}" alt="QR Code">
+        <br>
+        <a href="data:image/png;base64,{{ img_b64 }}" download="qrcode.png">Baixar PNG</a>
+    {% endif %}
+</body>
+</html>
